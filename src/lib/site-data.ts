@@ -141,8 +141,8 @@ export const footerProductLinks = [
   [{ label: "Loctite, Pidilite & 3M Adhesives", to: "/adhesives" }],
 ];
 export const brochureDownloads: Record<string, string> = {
+  Fenner: "/catalogues/fenner-hpc-v-belts.pdf",
   PIX: "/catalogues/pix-catalogue.pdf",
-  TOCO: "/catalogues/toco-catalogue.pdf",
   "Speb 7": "/catalogues/speb7-catalogue.pdf",
   Mitsuboshi: "/catalogues/mitsuboshi.pdf",
 };

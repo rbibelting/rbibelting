@@ -87,6 +87,7 @@ function BrochureRequestDialog({
   }, [open, brand]);
 
   if (!brand) return null;
+  const pdf = brochureDownloads[brand];
 
   const submit = (form: HTMLFormElement) => {
     if (submitted.current) return;
@@ -104,6 +105,15 @@ function BrochureRequestDialog({
     }
 
     submitted.current = true;
+    if (pdf) {
+      const link = document.createElement("a");
+      link.href = pdf;
+      link.download = `${brand} Catalogue.pdf`;
+      link.click();
+      onOpenChange(false);
+      return;
+    }
+
     const message = `Please share the ${brand} catalogue.\nName: ${name}\nCompany: ${company}\nPhone: ${phone}\nEmail: ${email}`;
     window.location.href = enquiryEmailLink(`Catalogue request: ${brand}`, message);
     onOpenChange(false);
@@ -113,9 +123,9 @@ function BrochureRequestDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <p className="eyebrow">Request catalogue</p>
+          <p className="eyebrow">{pdf ? "Download catalogue" : "Request catalogue"}</p>
           <DialogTitle className="text-2xl">{brand}</DialogTitle>
-          <DialogDescription className="sr-only">Open an email draft requesting the selected catalogue.</DialogDescription>
+          <DialogDescription className="sr-only">{pdf ? "Complete the form to download the selected catalogue." : "Open an email draft requesting the selected catalogue."}</DialogDescription>
         </DialogHeader>
         <form
           noValidate
@@ -147,8 +157,10 @@ function BrochureRequestDialog({
               <p id="br-email-error" aria-live="polite" aria-atomic="true" className={errors.email ? "mt-1 text-sm font-medium text-destructive" : "sr-only"}>{errors.email ?? ""}</p>
             </div>
           </div>
-          <p className="text-xs leading-5 text-muted-foreground">{formContent.contactDisclaimer}</p>
-          <Button type="submit" size="lg" className="h-12 w-full"><Mail />Open email draft</Button>
+          {!pdf && <p className="text-xs leading-5 text-muted-foreground">{formContent.contactDisclaimer}</p>}
+          <Button type="submit" size="lg" className="h-12 w-full">
+            {pdf ? <><Download />Download PDF</> : <><Mail />Open email draft</>}
+          </Button>
         </form>
       </DialogContent>
     </Dialog>
@@ -163,15 +175,9 @@ export function BrochureGrid({ brands }: { brands: string[] }) {
         return <article key={brand} className="border border-border bg-background p-5">
           <Download className="text-primary" />
           <h3 className="mt-5 text-lg font-black">{brand}</h3>
-          {pdf ? (
-            <Button asChild variant="outline" size="sm" className="mt-5">
-              <a href={pdf} download={`${brand} Catalogue.pdf`}>Download PDF</a>
-            </Button>
-          ) : (
-            <Button type="button" variant="outline" size="sm" className="mt-5" onClick={() => setSelected(brand)}>
-              Request catalogue
-            </Button>
-          )}
+          <Button type="button" variant="outline" size="sm" className="mt-5" onClick={() => setSelected(brand)}>
+            {pdf ? "Download PDF" : "Request catalogue"}
+          </Button>
         </article>;
       })}
     </div>
