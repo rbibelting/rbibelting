@@ -61,7 +61,7 @@ export function ProductRangeDialog({
           <DialogDescription className="sr-only">{sub.short}</DialogDescription>
           <div className="grid gap-5 md:h-[clamp(20rem,48dvh,24rem)] md:grid-cols-2 md:grid-rows-[minmax(0,1fr)] md:gap-6">
             <div className="relative min-w-0 md:min-h-0">
-              <ProductGallery key={sub.slug} photos={photos} active={open} compact />
+              <ProductGallery key={sub.slug} photos={photos} active={open} compact fullWidth={["sealants", "structural", "general-purpose", "specialty", "tapes"].includes(sub.slug)} />
             </div>
 
             <Tabs

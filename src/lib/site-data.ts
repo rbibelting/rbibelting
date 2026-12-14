@@ -263,42 +263,73 @@ export const productVideoShowcases: Record<string, readonly ProductVideo[]> = {
     },
   ],
 };
-export type ProductShowcasePhoto = { image: string; title: string; note: string; alt?: string };
+export type ProductShowcasePhoto = {
+  mask?: string;
+  /** Product bounds in percent, followed by the source aspect ratio. */
+  bounds?: [left: number, top: number, width: number, height: number, ratio: number];
+  image: string;
+  title: string;
+  note: string;
+  alt?: string;
+};
 export const productPhotoShowcases: Record<string, readonly ProductShowcasePhoto[]> = {
   "adhesives/tapes": [
-    { image: "/product-images/tapes/double-sided-tapes-1280.webp", title: "Double-Sided Tapes", note: "", alt: "Red and clear double-sided tape rolls beside mounting samples." },
-    { image: "/product-images/tapes/foam-tapes-1280.webp", title: "Foam Tapes", note: "", alt: "Foam tape rolls with peeled release liners beside metal samples." },
-    { image: "/product-images/tapes/masking-tapes-1280.webp", title: "Masking Tapes", note: "", alt: "Beige and blue masking tape rolls beside panels with applied strips." },
-    { image: "/product-images/tapes/specialty-compounds-1280.webp", title: "Specialty Compounds", note: "", alt: "Compound cans, jars, and cartridges beside a dispenser and metal components." },
+    { image: "/product-images/tapes/industrial-tape-range-hd.webp", title: "Industrial Tape Range", note: "", alt: "Assorted rolls of industrial tape in several colours and widths" },
+    { image: "/product-images/tapes/foam-tape-rolls-hd.webp", mask: "/product-images/tapes/foam-tape-rolls-mask.svg", title: "Foam Tapes", note: "", alt: "Two white foam tape rolls with pale yellow liners" },
+    { image: "/product-images/tapes/solo-tuffgrip-hd.webp", title: "Solo Tuffgrip Double-Sided Tape", note: "", alt: "Roll of foam tape with a yellow Solo Tuffgrip liner" },
+    { image: "/product-images/tapes/3m-double-sided-hd.webp", title: "3M Double-Sided Tape", note: "", alt: "Wide roll of tape with green 3M markings on the liner" },
+    { image: "/product-images/tapes/3m-vhb-hd.webp", title: "3M VHB Tape", note: "", alt: "Black 3M VHB tape with the red backing partly peeled away" },
+    { image: "/product-images/tapes/masking-tape-rolls-hd.webp", title: "Masking Tapes", note: "", alt: "Cream masking tape rolls stacked on their sides" },
   ],
   "adhesives/specialty": [
-    { image: "/product-images/specialty/penetrating-lubricants-1280.webp", title: "Penetrating Lubricants", note: "", alt: "Aerosol lubricants beside rusty and clean fasteners." },
-    { image: "/product-images/specialty/electrical-cleaners-1280.webp", title: "Electrical Cleaners", note: "", alt: "Precision spray cans and bottles beside a circuit board and electrical terminals." },
-    { image: "/product-images/specialty/steel-putty-1280.webp", title: "Steel Putty", note: "", alt: "Metal cans and a putty stick beside a scraper and machined housing." },
-    { image: "/product-images/specialty/hot-melt-adhesives-1280.webp", title: "Hot Melt Adhesives", note: "", alt: "Hot melt glue gun and glue sticks beside cardboard and plastic samples." },
-    { image: "/product-images/specialty/rust-preventives-1280.webp", title: "Rust Preventives", note: "", alt: "Protective sprays and liquid containers beside gears and bearings." },
+    { image: "/product-images/specialty/wd-40-multi-use-hd.webp", title: "WD-40 Multi-Use Product", note: "", alt: "Four sizes of WD-40 Multi-Use spray cans with red caps" },
+    { image: "/product-images/specialty/loctite-lb-8713-hd.webp", title: "Loctite LB 8713 Super Penetrating Oil", note: "", alt: "Silver Loctite LB 8713 aerosol can with a red straw" },
+    { image: "/product-images/specialty/wd-40-contact-cleaner-hd.webp", title: "WD-40 Specialist Contact Cleaner", note: "", alt: "WD-40 Specialist Contact Cleaner with a red spray head" },
+    { image: "/product-images/specialty/loctite-sf-7039-hd.webp", title: "Loctite SF 7039 Contact Cleaner", note: "", alt: "Green Loctite SF 7039 spray can with a silver cap" },
+    { image: "/product-images/specialty/m-seal-steel-putty-hd.webp", title: "M-Seal Steel Putty", note: "", alt: "M-Seal Steel Putty in a 114 g tube" },
+    { image: "/product-images/specialty/loctite-fixmaster-hd.webp", title: "Loctite Fixmaster Steel Putty", note: "", alt: "White tub of Loctite Fixmaster Steel Putty" },
+    { image: "/product-images/specialty/tekbond-hot-melt-hd.webp", title: "Tekbond Hot Melt Adhesive", note: "", alt: "Saint-Gobain Tekbond 25 kg bag with a close-up of adhesive pellets" },
   ],
   "adhesives/general-purpose": [
-    { image: "/product-images/general-purpose/wood-adhesives-1280.webp", title: "Wood Adhesives", note: "", alt: "Yellow-capped wood glue bottles beside clamped wood joints." },
-    { image: "/product-images/general-purpose/instant-adhesives-1280.webp", title: "Instant Adhesives", note: "", alt: "Precision-tip adhesive bottles beside seals and metal hardware." },
-    { image: "/product-images/general-purpose/construction-chemicals-1280.webp", title: "Construction Chemicals", note: "", alt: "Adhesive jugs and cartridges beside an applicator and masonry samples." },
-    { image: "/product-images/general-purpose/contact-adhesives-1280.webp", title: "Contact Adhesives", note: "", alt: "Adhesive can, amber jar, and brush beside laminate samples and rubber strips." },
+    { image: "/product-images/general-purpose/fevicol-wood-range-hd.webp", title: "Fevicol Hi-Per, SH & Marine", note: "", alt: "Fevicol Hi-Per, SH and Marine adhesive containers side by side" },
+    { image: "/product-images/general-purpose/fevicol-sh-white.webp", title: "Fevicol SH Synthetic Resin Adhesive", note: "", alt: "Fevicol SH synthetic resin adhesive jar with a blue lid" },
+    { image: "/product-images/general-purpose/fevicol-heatx-hd.webp", mask: "/product-images/general-purpose/fevicol-heatx-mask.svg", title: "Fevicol HeatX", note: "", alt: "Can of Fevicol HeatX woodworking adhesive" },
+    { image: "/product-images/general-purpose/fevicol-range-hd.webp", mask: "/product-images/general-purpose/fevicol-range-mask.svg", title: "Fevicol & Wood Care Range", note: "", alt: "Nine products including Fevicol SpeedX, Marine, Probond and HeatX" },
+    { image: "/product-images/general-purpose/fevikwik-203-lv-hd.webp", title: "Fevikwik 203 LV Extra Strong", note: "", alt: "Fevikwik 203 LV bottle beside its blue and yellow carton" },
+    { image: "/product-images/general-purpose/fevikwik-101-hd.webp", title: "Fevikwik 101 Low Viscosity", note: "", alt: "Two Fevikwik 101 bottles with a yellow Extra Fast carton" },
+    { image: "/product-images/general-purpose/flex-kwik-hd.webp", title: "Pidilite Flex Kwik Instant Adhesive", note: "", alt: "Flex Kwik applicator bottle and blue and white carton" },
+    { image: "/product-images/general-purpose/dr-fixit-raincoat-star-hd.webp", mask: "/product-images/general-purpose/dr-fixit-raincoat-star-mask.svg", title: "Dr. Fixit Raincoat Star", note: "", alt: "Dr. Fixit Raincoat Star pail with green lid" },
+    { image: "/product-images/general-purpose/dr-fixit-range-hd.webp", mask: "/product-images/general-purpose/dr-fixit-range-mask.svg", title: "Dr. Fixit Waterproofing Range", note: "", alt: "Dr. Fixit products including Fastflex, Plaster Master, All Seal and Salt Proof" },
+    { image: "/product-images/general-purpose/dr-fixit-lw-101-hd.webp", title: "Dr. Fixit Pidiproof LW+ 101", note: "", alt: "Yellow and blue Dr. Fixit LW+ 101 container with handle" },
+    { image: "/product-images/general-purpose/dr-fixit-super-latex-hd.webp", title: "Dr. Fixit 302 Super Latex", note: "", alt: "Orange Dr. Fixit 302 Super Latex 20 kg container" },
+    { image: "/product-images/general-purpose/m-seal-range-hd.webp", title: "M-Seal Product Range", note: "", alt: "M-Seal epoxy putties, sealants, thread seal tape and solvent cements" },
+    { image: "/product-images/general-purpose/fevicol-ezee-spray-hd.webp", mask: "/product-images/general-purpose/fevicol-ezee-spray-mask.svg", title: "Fevicol Ezee Spray", note: "", alt: "White and yellow Fevicol Ezee Spray contact adhesive can" },
+    { image: "/product-images/general-purpose/fevicol-sr-998-hd.webp", title: "Fevicol SR 998", note: "", alt: "Silver and blue Fevicol SR 998 synthetic rubber adhesive tin" },
+    { image: "/product-images/general-purpose/3m-fastbond-30nf-hd.webp", title: "3M Fastbond 30NF Neutral", note: "", alt: "3M Fastbond 30NF contact adhesive in a 946 ml jug" },
+    { image: "/product-images/general-purpose/fevicol-ca-777-hd.webp", title: "Fevicol CA-777", note: "", alt: "White and purple Fevicol CA-777 contact adhesive tin" },
   ],
   "adhesives/structural": [
-    { image: "/product-images/structural/two-part-epoxies-1280.webp", title: "Two-Part Epoxies", note: "", alt: "Dual-barrel epoxy syringe with a mixing nozzle beside a squeeze bottle." },
-    { image: "/product-images/structural/structural-acrylics-1280.webp", title: "Structural Acrylics", note: "", alt: "Adhesive dispensing gun, cartridges, mixing tips, and bonding samples." },
-    { image: "/product-images/structural/metal-repair-compounds-1280.webp", title: "Metal Repair Compounds", note: "", alt: "Metal repair compound cans, two-tone putty, and a scraper beside a machined housing." },
+    { image: "/product-images/structural/araldite-standard-hd.webp", title: "Araldite Standard Epoxy", note: "", alt: "Araldite Standard hardener and resin in white and blue jars" },
+    { image: "/product-images/structural/araldite-90g-hd.webp", title: "Araldite Standard Epoxy 90 g", note: "", alt: "Araldite Standard carton with two tubes of epoxy adhesive" },
+    { image: "/product-images/structural/permabond-structural-hd.webp", title: "Permabond Structural Adhesives", note: "", alt: "Permabond acrylic adhesives, initiators and dispensing cartridges" },
+    { image: "/product-images/structural/loctite-aa-324-hd.webp", title: "Loctite AA 324 Structural Adhesive", note: "", alt: "Yellow Loctite AA 324 bottle with a white nozzle" },
+    { image: "/product-images/structural/bondtite-mma-999-hd.webp", title: "Astral Bondtite MMA 999A & 999B", note: "", alt: "Bondtite MMA 999A resin and 999B hardener bottles" },
+    { image: "/product-images/structural/loctite-330-hd.webp", title: "Loctite 330 Multi-Bond", note: "", alt: "Yellow Loctite 330 Multi-Bond adhesive tube with a black cap" },
+    { image: "/product-images/structural/loctite-ea-1c-hd.webp", title: "Loctite EA 1C Epoxy Adhesive", note: "", alt: "Loctite EA 1C epoxy kit with two yellow tubes and a carton" },
+    { image: "/product-images/structural/loctite-quickset-hd.webp", title: "Loctite Quickset Epoxy", note: "", alt: "Loctite Quickset dual syringe in red and blue packaging" },
   ],
   "adhesives/sealants": [
-    { image: "/product-images/sealants/rtv-silicone-sealants-1280.webp", title: "RTV Silicone Sealants", note: "", alt: "General-purpose RTV silicone sealant cartridge with a clear bead." },
-    { image: "/product-images/sealants/gasket-makers-1280.webp", title: "Gasket Makers", note: "", alt: "Instant gasket maker can with an applicator nozzle and a black bead." },
-    { image: "/product-images/sealants/high-temperature-sealants-1280.webp", title: "High Temperature Sealants", note: "", alt: "High-temperature sealant cartridge with an applicator nozzle and a red bead." },
+    { image: "/product-images/sealants/m-seal-clear-rtv-hd.jpeg", bounds: [3, 15, 94, 73, 1.5], title: "M-Seal Clear RTV Silicone Sealant", note: "", alt: "M-Seal Clear RTV gasket maker tube on its carton" },
+    { image: "/product-images/sealants/anabond-666t-plus-hd.jpeg", bounds: [3, 30, 94, 42, 1.5], title: "Anabond 666T Plus Gasket Maker", note: "", alt: "Red 100 g box of Anabond 666T Plus automotive RTV silicone gasket maker" },
+    { image: "/product-images/sealants/aerol-rtv-hd.jpeg", bounds: [11, 1, 78, 97, 1], title: "Aerol RTV Silicone Sealants", note: "", alt: "Aerol GPA, PSA and PSN silicone cartridges with a tube and carton" },
   ],
   "adhesives/threadlockers": [
-    { image: "/product-images/threadlockers/medium-strength-threadlockers-1280.webp", title: "Medium Strength Threadlockers", note: "", alt: "Blue medium strength threadlocker bottle beside steel bolts and nuts." },
-    { image: "/product-images/threadlockers/high-strength-threadlockers-1280.webp", title: "High Strength Threadlockers", note: "", alt: "Red high strength threadlocker bottle beside steel fasteners." },
-    { image: "/product-images/threadlockers/bearing-retainers-1280.webp", title: "Bearing Retainers", note: "", alt: "Green retaining compound bottle beside bearings and a machined steel component." },
-    { image: "/product-images/threadlockers/flange-sealants-1280.webp", title: "Flange Sealants", note: "", alt: "Sealant applicator beside a metal flange with an orange sealant bead." },
+    { image: "/product-images/threadlockers/loctite-243.jpeg", bounds: [32, 7, 36, 86, 1], title: "Loctite 243 Medium Strength Threadlocker", note: "", alt: "Red 250 ml bottle of Loctite 243 threadlocker" },
+    { image: "/product-images/threadlockers/loctite-242.jpeg", bounds: [10, 6, 80, 88, 513 / 800], title: "Loctite 242 Blue Threadlocker", note: "", alt: "Loctite 242 removable threadlocker in a blister pack" },
+    { image: "/product-images/threadlockers/fevicol-anr-638.jpeg", bounds: [26, 5, 48, 87, 375 / 500], title: "Fevicol ANR 638 Bearing Retainer", note: "", alt: "Blue Fevicol ANR 638 bottle with a white nozzle" },
+    { image: "/product-images/threadlockers/anabond-50ml.jpeg", bounds: [0, 0, 100, 95, 650 / 1000], title: "Anabond Bearing Retainer 50 ml", note: "", alt: "Anabond 50 ml bearing retainer bottle and red carton" },
+    { image: "/product-images/threadlockers/anabond-retainer.jpeg", bounds: [2, 10, 94, 85, 334 / 500], title: "Anabond Bearing Retainer", note: "", alt: "Anabond bearing retainer with its nozzle cap removed beside the carton" },
+    { image: "/product-images/threadlockers/loctite-518.jpeg", bounds: [5, 37, 93, 17, 1], title: "Loctite 518 Flange Sealant", note: "", alt: "Red Loctite 518 flange sealant tube with a white applicator" },
   ],
   "automation/linear-motion": [
     { image: "/product-images/linear-motion/ball-screws-1280.webp", title: "Ball Screws", note: "", alt: "Threaded ball screw shaft with a flanged ball nut." },
@@ -709,7 +740,46 @@ export const appreciationContent = {
   description: "Certificates of appreciation, recognition and trust from our industry partners.",
 };
 
+// Visible artwork in source pixels for brand grids and carousels.
+export const productBrandFrames: Record<string, { width: number; height: number; viewBox: string; src?: string }> = {
+  "Optibelt": { width: 200, height: 200, viewBox: "-3 43 206 113" },
+  "Megadyne": { width: 599, height: 333, viewBox: "5 95 588 142" },
+  "Hutchinson": { width: 1200, height: 630, viewBox: "-5 231 1209 167" },
+  "Mitsuboshi": { width: 600, height: 600, viewBox: "34 23 531 554" },
+  "3M": { width: 320, height: 320, viewBox: "12 82 296 156" },
+  Polymaxx: { width: 500, height: 250, viewBox: "-7 -10.5 514 271" },
+  "Anabond": { width: 225, height: 225, viewBox: "29 44 174 116" },
+  "Araldite": { width: 408, height: 408, viewBox: "11 159 386 90" },
+  "Metlok": { width: 447, height: 447, viewBox: "14 87 428 217" },
+  "Bondtite": { width: 225, height: 225, viewBox: "11 79 203 68" },
+  "Lapox": { width: 412, height: 354, viewBox: "11 110 389 134" },
+  "Lord Adhesive": { width: 600, height: 600, viewBox: "42 225 516 152" },
+  "Bando": { width: 2048, height: 2048, viewBox: "65 172 1918 1302" },
+  "Habasit": { width: 2848, height: 1492, viewBox: "619 339 1613 819" },
+  "TOCO": { width: 1942, height: 809, viewBox: "130 231 1690 381" },
+  "THK": { width: 2440, height: 1728, viewBox: "103 413 2246 913" },
+  "HIWIN": { width: 3552, height: 1184, viewBox: "27 113 3524 1025" },
+  "ROBOT": { width: 739, height: 415, viewBox: "146 136 440 109" },
+  "WD-40": { width: 1280, height: 703, viewBox: "312 129 640 464" },
+  "Speb 7": { width: 512, height: 512, viewBox: "0 184 512 144" },
+  "M-Seal": { width: 400, height: 126, viewBox: "16 22 368 82" },
+  "Arofine Polymers": { width: 520, height: 520, viewBox: "25 202 462 103" },
+  "SAV Chemicals": { width: 491, height: 407, viewBox: "78 132 305 112" },
+  Fevicol: { width: 736, height: 736, viewBox: "43 204 650 329" },
+  Pidilite: { width: 1052, height: 582, viewBox: "89 55 884 453" },
+  Polygrip: { width: 242, height: 208, viewBox: "23 54 195 87" },
+  "Fevi Kwik": {
+    src: "/product-images/general-purpose/fevikwik-101.jpeg",
+    width: 1000,
+    height: 1000,
+    viewBox: "145 339 513 135",
+  },
+};
 export const getBrandLogo = (brand: string) => brandLogos[brandLogoAliases[brand] ?? brand];
+export const getBrandFrame = (brand: string) =>
+  productBrandFrames[brandLogoAliases[brand] ?? brand] ?? getBrandLogo(brand)?.stripFrame;
+export const getBrandArtworkSrc = (brand: string) =>
+  productBrandFrames[brand]?.src ?? getBrandLogo(brand)?.src;
 export const justdialReviews = {
   title: "Customer reviews",
   description: "Customer feedback on our products and service.",

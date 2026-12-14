@@ -9,7 +9,8 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel";
-import { getBrandLogo, getBrandLogoAlt } from "@/lib/site-data";
+import { getBrandLogo, getBrandArtworkSrc } from "@/lib/site-data";
+import { BrandArtwork } from "@/components/brand-artwork";
 
 export function BrandStrip({ brands }: { brands: string[] }) {
   const [api, setApi] = useState<CarouselApi>();
@@ -31,8 +32,9 @@ export function BrandStrip({ brands }: { brands: string[] }) {
     return () => window.clearInterval(timer);
   }, [api, playing]);
 
-  if (!brands.length) return null;
-  const slides = brands.length > 4 ? brands : [...brands, ...brands, ...brands];
+  const available = brands.filter(getBrandArtworkSrc);
+  if (!available.length) return null;
+  const slides = available.length > 4 ? available : [...available, ...available, ...available];
   const controlClass =
     "static size-9 translate-y-0 rounded-none border-background/25 bg-transparent text-background hover:bg-background hover:text-foreground";
 
@@ -56,29 +58,10 @@ export function BrandStrip({ brands }: { brands: string[] }) {
               aria-label={brand}
             >
               <div className="brand-tile">
-                {logo ? (
-                  <>
-                    <div className="brand-logo-frame">
-                      <img
-                        src={logo.src}
-                        alt={getBrandLogoAlt(brand)}
-                        width={180}
-                        height={88}
-                        loading="lazy"
-                        decoding="async"
-                        draggable={false}
-                        style={{
-                          objectFit: logo.fit ?? "contain",
-                          objectPosition: logo.position ?? "center",
-                          transform: logo.scale ? `scale(${logo.scale})` : undefined,
-                        }}
-                      />
-                    </div>
-                    <span className="brand-tile-label">{brand}</span>
-                  </>
-                ) : (
-                  <span>{brand}</span>
-                )}
+                <div className="brand-logo-frame" style={{ backgroundColor: logo?.background }}>
+                  <BrandArtwork brand={brand} />
+                </div>
+                <span className="brand-tile-label">{brand}</span>
               </div>
             </CarouselItem>
           );
