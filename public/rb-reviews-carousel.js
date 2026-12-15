@@ -1,9 +1,29 @@
-/* Adapted from the supplied RB Reviews Carousel v2.0.
- * React owns mounting and cleanup; review content lives in site-data.ts.
+/*!
+ * RB Reviews Carousel  v2.0
+ * An inline Google Reviews testimonial carousel. No dependencies, no monthly fee.
+ *
+ * Put this where the testimonial block should appear:
+ *   <div id="rb-reviews" data-title="What Our Customers Say"></div>
+ *   <script src="reviews-data.js"></script>
+ *   <script src="rb-reviews-carousel.js" defer></script>
+ *
+ * The widget fills the width of whatever box it is placed in, so put it inside the
+ * left column of a two column section and it takes the left half.
+ *
+ * Options (data attributes on the div above, or RBReviews.init({...})):
+ *   data-title="..."      heading above the reviews (leave out for no heading)
+ *   data-accent="#D7282F" brand colour
+ *   data-autoplay="6000"  milliseconds between slides, 0 turns autoplay off
+ *   data-max="12"         most reviews to show
+ *   data-stable="false"   let the card change height per review (the page below then moves)
+ *   data-live="https://your-project.vercel.app/api/reviews"
+ *                         pull the live rating, count and reviews from the Vercel function.
+ *                         If it fails, the saved reviews in reviews-data.js are shown instead.
  */
+(function () {
   'use strict';
 
-
+  var currentScript = document.currentScript;
 
   var DEFAULTS = {
     title: '',
@@ -117,7 +137,7 @@
     'button{font:inherit;color:inherit}',
     '.g-logo,.g-logo svg{display:block;width:100%;height:100%}',
 
-    '.title{margin:0 0 10px;text-align:center;font-size:clamp(18px,4cqi,21px);font-weight:700;letter-spacing:-.01em;line-height:1.2}',
+    '.title{margin:0 0 22px;text-align:center;font-size:clamp(22px,5.2cqi,30px);font-weight:700;letter-spacing:-.01em;line-height:1.2}',
 
     /* stars */
     '.stars{position:relative;display:inline-block;line-height:0;vertical-align:middle}',
@@ -131,34 +151,34 @@
     '.stage{position:relative;padding:0 22px}',
     '.viewport{position:relative;overflow:hidden;border-radius:18px;background:var(--card);',
     'height:var(--h,260px);transition:height .35s ease;touch-action:pan-y}',
-    '.slide{position:absolute;top:0;left:0;width:100%;height:100%;padding:0 28px;display:flex;align-items:center;justify-content:center;',
+    '.slide{position:absolute;top:0;left:0;width:100%;height:100%;padding:0 56px;display:flex;align-items:center;justify-content:center;',
     'visibility:hidden;transform:translateX(calc(var(--o,0) * 100%));',
     'transition:transform .5s cubic-bezier(.22,.8,.3,1),visibility 0s linear .5s}',
     '.slide.near{visibility:visible;transition:transform .5s cubic-bezier(.22,.8,.3,1),visibility 0s}',
-    '.inner{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;padding:12px 0}',
+    '.inner{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;padding:28px 0 26px}',
 
-    '.text{margin:8px 0 0;max-width:62ch;font-size:14px;line-height:1.45;overflow-wrap:anywhere}',
-    '.text.clamped{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+    '.text{margin:14px 0 0;max-width:62ch;font-size:16px;line-height:1.55;overflow-wrap:anywhere}',
+    '.text.clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}',
     '.more{margin:4px 0 0;padding:2px 4px;border:0;background:none;cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}',
     '.more:hover{text-decoration:underline}',
     '.more[hidden]{display:none}',
 
     /* review photos */
-    '.photos{display:grid;gap:8px;width:100%;margin-top:10px}',
-    '.photos.n1{grid-template-columns:minmax(0,1fr);max-width:144px}',
+    '.photos{display:grid;gap:8px;width:100%;margin-top:14px}',
+    '.photos.n1{grid-template-columns:minmax(0,1fr);max-width:230px}',
     '.photos.n2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}',
     '.photos.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:400px}',
-    '.ph{position:relative;display:block;width:100%;height:48px;padding:0;border:0;border-radius:12px;overflow:hidden;',
+    '.ph{position:relative;display:block;width:100%;height:96px;padding:0;border:0;border-radius:12px;overflow:hidden;',
     'background:#e5e7eb;cursor:zoom-in}',
-    '.n1 .ph{height:48px}',
+    '.n1 .ph{height:118px}',
     '.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}',
     '.ph:hover img{transform:scale(1.04)}',
     '.ph:focus-visible{outline:3px solid var(--accent);outline-offset:2px}',
     '.ph .count{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,15,18,.55);color:#fff;font-weight:700;font-size:22px}',
 
     /* author */
-    '.author{margin-top:8px;display:grid;grid-template-columns:36px auto;align-items:center;column-gap:10px;row-gap:0;text-align:left}',
-    '.av{position:relative;width:36px;height:36px;grid-row:1 / 3}',
+    '.author{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:3px}',
+    '.av{position:relative;width:48px;height:48px;margin-bottom:6px}',
     '.av .circle{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;display:grid;place-items:center;color:#fff;font-weight:600;font-size:17px}',
     '.av .circle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}',
     '.av .gb{position:absolute;right:-7px;bottom:-3px;width:22px;height:22px;padding:3px;background:#fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.28)}',
@@ -176,7 +196,7 @@
     '.arrow:focus-visible{outline:3px solid var(--accent);outline-offset:2px}',
 
     /* dots */
-    '.dots{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:10px;min-height:10px}',
+    '.dots{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:16px;min-height:10px}',
     '.dot{position:relative;width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#cdd1d6;cursor:pointer;',
     'transition:width .25s ease,background .25s ease}',
     '.dot::before{content:"";position:absolute;inset:-9px -4px}',
@@ -184,7 +204,7 @@
     '.dot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}',
 
     /* Google summary */
-    '.summary{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:8px;color:inherit;text-decoration:none}',
+    '.summary{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:24px;color:inherit;text-decoration:none}',
     '.sum-top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px}',
     '.sum-top .g-logo{width:22px;height:22px}',
     '.sum-bottom{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px}',
@@ -206,10 +226,10 @@
     /* narrow containers and phones */
     '@container (max-width:460px){',
     '.stage{padding:0 16px}',
-    '.slide{padding:0 20px}',
-    '.inner{padding:12px 0}',
-    '.text{font-size:14px}',
-    '.ph{height:48px}.n1 .ph{height:48px}',
+    '.slide{padding:0 40px}',
+    '.inner{padding:22px 0}',
+    '.text{font-size:15px}',
+    '.ph{height:84px}.n1 .ph{height:100px}',
     '.arrow{width:34px;height:34px;margin-top:-17px}.arrow svg{width:20px;height:20px}',
     '.arrow.prev{left:0}.arrow.next{right:0}',
     '.sum-top{font-size:16px}}',
@@ -220,8 +240,6 @@
   /* ---------- build ---------- */
 
   function mount(o, data, container) {
-    var disposed = false;
-    var observers = [];
     var biz = data.business || {};
     var rating = Number(biz.rating) || 5;
     var total = Number(biz.total) || (data.reviews || []).length;
@@ -488,13 +506,12 @@
       if (e.key === 'ArrowLeft') { go(active - 1, true); e.preventDefault(); }
       else if (e.key === 'ArrowRight') { go(active + 1, true); e.preventDefault(); }
     });
-    function onLightboxKey(e) {
+    document.addEventListener('keydown', function (e) {
       if (!lbOpen) return;
       if (e.key === 'Escape') closeLightbox();
       else if (e.key === 'ArrowLeft' && lbSet.length > 1) lbPrev.click();
       else if (e.key === 'ArrowRight' && lbSet.length > 1) lbNext.click();
-    }
-    document.addEventListener('keydown', onLightboxKey);
+    });
 
     /* swipe */
     var sx = null, sy = null;
@@ -509,7 +526,6 @@
 
     /* "Read more" only appears when the text is really cut off */
     function checkClamp() {
-      if (disposed) return;
       slides.forEach(function (s) {
         var p = s._text;
         if (!p || p._expanded) return;
@@ -537,42 +553,129 @@
       wrap.addEventListener('focusin', function () { hovering = true; });
       wrap.addEventListener('focusout', function () { hovering = false; });
       if ('IntersectionObserver' in window) {
-        var visibilityObserver = new IntersectionObserver(function (en) { onScreen = en[0].isIntersecting; }, { threshold: 0.3 });
-        visibilityObserver.observe(wrap);
-        observers.push(visibilityObserver);
+        new IntersectionObserver(function (en) { onScreen = en[0].isIntersecting; }, { threshold: 0.3 }).observe(wrap);
       }
     }
 
     render();
     if ('ResizeObserver' in window) {
       var lastW = 0;
-      var widthObserver = new ResizeObserver(function (entries) {
+      new ResizeObserver(function (entries) {
         var w = Math.round(entries[0].contentRect.width);
         if (w !== lastW) { lastW = w; checkClamp(); }
-      });
-      widthObserver.observe(viewport);
-      observers.push(widthObserver);
+      }).observe(viewport);
       slides.forEach(function (s) {
-        var slideObserver = new ResizeObserver(fit);
-        slideObserver.observe(s._inner);
-        observers.push(slideObserver);
+        new ResizeObserver(fit).observe(s._inner);
       });
     }
-    var frame = requestAnimationFrame(checkClamp);
+    requestAnimationFrame(checkClamp);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(checkClamp);
     window.addEventListener('load', checkClamp);
-    return function () {
-      disposed = true;
-      stopAutoplay();
-      cancelAnimationFrame(frame);
-      observers.forEach(function (observer) { observer.disconnect(); });
-      document.removeEventListener('keydown', onLightboxKey);
-      window.removeEventListener('load', checkClamp);
-      host.remove();
-    };
   }
 
+  /* ---------- live data (optional) ---------- */
 
-export function mountReviews(container, data) {
-  return mount(assign({}, DEFAULTS, { title: "What Our Customers Say", accent: "#850d19" }), data, container);
-}
+  function key(name) { return String(name || '').trim().toLowerCase(); }
+
+  /* Live numbers always win. Reviews you saved by hand replace the live copy of the same person,
+     because they carry the photos, then any other saved reviews follow. */
+  function merge(local, live) {
+    local = local || {};
+    live = live || {};
+    var biz = assign({}, local.business);
+    var lb = live.business || {};
+    if (lb.rating) biz.rating = lb.rating;
+    if (lb.total) biz.total = lb.total;
+    if (!biz.url && lb.url) biz.url = lb.url;
+
+    var saved = {};
+    (local.reviews || []).forEach(function (c) { saved[key(c.author)] = c; });
+    var used = {}, out = [];
+    (live.reviews || []).forEach(function (r) {
+      var c = saved[key(r.author)];
+      if (c) { used[key(r.author)] = true; out.push(assign({}, c, r.date ? { date: r.date } : {})); }
+      else out.push(r);
+    });
+    (local.reviews || []).forEach(function (c) { if (!used[key(c.author)]) out.push(c); });
+    return { business: biz, reviews: out };
+  }
+
+  function loadLive(url, waitMs) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var t = setTimeout(function () { if (!done) { done = true; reject(new Error('timeout')); } }, waitMs);
+      fetch(url, { credentials: 'omit' })
+        .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); })
+        .then(function (d) { if (!done) { done = true; clearTimeout(t); resolve(d); } })
+        .catch(function (e) { if (!done) { done = true; clearTimeout(t); reject(e); } });
+    });
+  }
+
+  /* ---------- start ---------- */
+
+  function findContainer(target) {
+    if (target) return typeof target === 'string' ? document.querySelector(target) : target;
+    var el = document.querySelector('[data-rb-reviews], #rb-reviews');
+    if (el) return el;
+    if (currentScript && currentScript.parentNode) {
+      var d = document.createElement('div');
+      currentScript.parentNode.insertBefore(d, currentScript.nextSibling);
+      return d;
+    }
+    return null;
+  }
+
+  function init(userOpts) {
+    userOpts = userOpts || {};
+    var container = findContainer(userOpts.target);
+    if (!container || container.getAttribute('data-rb-mounted')) return;
+
+    var attrs = {};
+    [currentScript, container].forEach(function (el) {
+      if (!el || !el.dataset) return;
+      var d = el.dataset;
+      if (d.title != null) attrs.title = d.title;
+      if (d.accent) attrs.accent = d.accent;
+      if (d.autoplay != null && d.autoplay !== '') attrs.autoplay = parseInt(d.autoplay, 10) || 0;
+      if (d.stable != null) attrs.stableHeight = d.stable !== 'false';
+      if (d.max) attrs.maxReviews = parseInt(d.max, 10) || DEFAULTS.maxReviews;
+      if (d.src) attrs.src = d.src;
+      if (d.live) attrs.live = d.live;
+    });
+    var o = assign({}, DEFAULTS, attrs, userOpts);
+    container.setAttribute('data-rb-mounted', 'true');
+
+    if (o.live) {
+      var saved = o.data || window.RBReviewsData || null;
+      /* Wait up to 2.5 seconds for Google. If it is slow, down or over its limit, show the saved reviews. */
+      loadLive(o.live, 2500).then(
+        function (live) { mount(o, merge(saved, live), container); },
+        function (err) {
+          console.info('[RB Reviews] Live reviews not used (' + (err && err.message) + '). Showing saved reviews.');
+          if (saved) mount(o, saved, container);
+        }
+      );
+      return;
+    }
+
+    if (o.data) return mount(o, o.data, container);
+    if (o.src) {
+      var base = currentScript && currentScript.src ? currentScript.src : location.href;
+      fetch(new URL(o.src, base).href)
+        .then(function (r) { return r.json(); })
+        .then(function (d) { mount(o, d, container); })
+        .catch(function (err) { console.warn('[RB Reviews] Could not load reviews from ' + o.src, err); });
+      return;
+    }
+    if (window.RBReviewsData) return mount(o, window.RBReviewsData, container);
+    console.warn('[RB Reviews] No review data found. Load reviews-data.js before this script.');
+  }
+
+  window.RBReviews = { init: init };
+
+  var manual = currentScript && currentScript.hasAttribute('data-manual');
+  if (!manual) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { init(); });
+    else init();
+  }
+})();

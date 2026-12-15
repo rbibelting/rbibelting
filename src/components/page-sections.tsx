@@ -171,12 +171,11 @@ export function BrochureGrid({ brands }: { brands: string[] }) {
   return <>
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {brands.slice(0, 8).map((brand) => {
-        const pdf = brochureDownloads[brand];
         return <article key={brand} className="border border-border bg-background p-5">
           <Download className="text-primary" />
           <h3 className="mt-5 text-lg font-black">{brand}</h3>
           <Button type="button" variant="outline" size="sm" className="mt-5" onClick={() => setSelected(brand)}>
-            {pdf ? "Download PDF" : "Request catalogue"}
+            Download PDF
           </Button>
         </article>;
       })}
