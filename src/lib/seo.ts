@@ -151,6 +151,8 @@ export const serializeStructuredData = (schema: object) =>
   JSON.stringify(schema).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
 
 export function pageHead(title: string, description: string, path: string, schema?: object | object[]) {
+  const image = pageImage(path);
+  const imageUrl = absoluteUrl(image.src);
   return {
     meta: [
       { title },
@@ -159,13 +161,19 @@ export function pageHead(title: string, description: string, path: string, schem
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: absoluteUrl(path) },
-      { property: "og:image", content: absoluteUrl(pageImage(path).src) },
-      { property: "og:image:alt", content: pageImage(path).alt },
+      { property: "og:image", content: imageUrl },
+      { property: "og:image:secure_url", content: imageUrl },
+      ...(image.type ? [
+        { property: "og:image:type", content: image.type },
+        { property: "og:image:width", content: String(image.width) },
+        { property: "og:image:height", content: String(image.height) },
+      ] : []),
+      { property: "og:image:alt", content: image.alt },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { name: "twitter:image", content: absoluteUrl(pageImage(path).src) },
-      { name: "twitter:image:alt", content: pageImage(path).alt },
+      { name: "twitter:image", content: imageUrl },
+      { name: "twitter:image:alt", content: image.alt },
     ],
     links: [{ rel: "canonical", href: absoluteUrl(path) }],
     scripts: [{ type: "application/ld+json", children: serializeStructuredData(pageStructuredData(title, description, path, schema)) }],

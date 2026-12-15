@@ -45,6 +45,15 @@ export function responsiveProductImage(src: string) {
 }
 
 export function pageImage(path: string) {
+  if (path === "/") {
+    return {
+      src: "/rbi-share.jpg",
+      alt: "RB International Belting & Automation logo",
+      type: "image/jpeg",
+      width: 960,
+      height: 959,
+    };
+  }
   const section = path.split("/")[1];
   const src =
     section === "power-transmission"
