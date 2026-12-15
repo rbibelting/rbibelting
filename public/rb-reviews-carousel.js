@@ -611,6 +611,31 @@
     });
   }
 
+  // Use the domain-bound widget response for this page view only.
+  function widgetData(payload, saved) {
+    var business = payload.business;
+    if (!business || business.place_id !== 'ChIJkXi_Tn64wjsRTF2BFo6vVZ0' ||
+        !Number.isFinite(business.rating) || !Number.isInteger(business.review_count) ||
+        !Array.isArray(payload.reviews)) throw new Error('Invalid widget response');
+    var reviews = payload.reviews.filter(function (r) {
+      return r && typeof r.text === 'string' && r.text.trim() &&
+        Number.isFinite(r.rating) && r.rating >= 1 && r.rating <= 5;
+    }).map(function (r) {
+      var date = new Date(r.review_timestamp * 1000);
+      return {
+        author: r.author_name || 'Google user',
+        rating: r.rating,
+        text: r.text,
+        date: r.review_timestamp && isFinite(date.getTime()) ? date.toISOString().slice(0, 10) : ''
+      };
+    });
+    if (!reviews.length) throw new Error('No widget reviews');
+    return {
+      business: assign({}, saved && saved.business, {rating: business.rating, total: business.review_count}),
+      reviews: reviews
+    };
+  }
+
   /* ---------- start ---------- */
 
   function findContainer(target) {
@@ -644,6 +669,22 @@
     });
     var o = assign({}, DEFAULTS, attrs, userOpts);
     container.setAttribute('data-rb-mounted', 'true');
+
+    var widgetKey = container.dataset.grwidgetKey;
+    if (widgetKey) {
+      var snapshot = window.RBReviewsData;
+      var endpoint = new URL('https://grwidget.com/api/v1/widgets/' + encodeURIComponent(widgetKey) + '.json');
+      endpoint.searchParams.set('host', location.hostname);
+      loadLive(endpoint.href, 5000).then(function (payload) {
+        return widgetData(payload, snapshot);
+      }).then(function (data) {
+        if (container.isConnected) mount(o, data, container);
+      }, function (err) {
+        console.info('[RB Reviews] Live reviews not used:', err.message);
+        if (snapshot && container.isConnected) mount(o, snapshot, container);
+      });
+      return;
+    }
 
     if (o.live) {
       var saved = o.data || window.RBReviewsData || null;

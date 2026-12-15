@@ -1,11 +1,11 @@
 # Google reviews
 
-The left column in src/components/justdial-reviews.tsx loads GRWidget after hydration.
-Manage review selection and synchronization in the GRWidget account. The public
-embed key identifies the widget. Never put a Google API key in this component.
+The left column loads the saved snapshot and original RBI carousel after hydration.
+The carousel requests the public GRWidget embed JSON for the current hostname.
+The widget key is public. The GRWidget account controls synchronization and domain access.
+The feed format is provider-controlled and may change. Keep the attribution link.
 
-Check the homepage on mobile and desktop. Scroll to the Google reviews panel,
-verify the GRWidget JSON request succeeds and compare the displayed rating and
-count with the response. Justdial and IndiaMART remain separate.
-
-The carousel styles target the GRWidget grid layout. Test the arrows and dots after changing widget settings. If no cards load within eight seconds, the saved carousel loads without calling /api/reviews.
+Check the homepage on desktop and mobile. Confirm the GRWidget JSON returns 200,
+compare rating and count to the summary, and test both arrows. Block the JSON
+request and reload to test the saved fallback. The fallback also activates on
+invalid responses or a five-second timeout. This widget does not use /api/reviews.
