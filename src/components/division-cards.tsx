@@ -95,7 +95,11 @@ function DivisionPhotos({ name, photos }: { name: string; photos: readonly Divis
                 loading="lazy"
                 decoding="async"
                 draggable={false}
-                className="absolute inset-0 size-full object-cover object-center"
+                className={
+                  photo.fit === "product"
+                    ? "absolute inset-0 size-full bg-white px-2 pt-2 pb-11 object-contain"
+                    : "absolute inset-0 size-full object-cover object-center"
+                }
               />
             </CarouselItem>
           ))}

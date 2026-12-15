@@ -58,7 +58,7 @@ export function pageImage(path: string) {
 }
 
 export type PillarKey = "power-transmission" | "automation" | "adhesives";
-export type DivisionCardPhoto = { src: string; alt: string; label?: string; fit?: "cover" | "contain" };
+export type DivisionCardPhoto = { src: string; alt: string; label?: string; fit?: "cover" | "contain" | "product" };
 export const divisionCardContent = {
   divisionLabel: "Division",
 };
@@ -90,10 +90,12 @@ export const divisionCards: Record<PillarKey, { title: string; description: stri
     description: "Loctite, Pidilite, 3M, Anabond, WD-40. Threadlockers, sealants, epoxies and MRO chemicals.",
     linkLabel: "Explore Adhesives",
     photos: [
-      { src: "/product-images/threadlockers/high-strength-threadlockers-1280.webp", alt: "High strength industrial threadlocking adhesive", label: "High Strength Threadlockers" },
-      { src: "/product-images/threadlockers/medium-strength-threadlockers-1280.webp", alt: "Medium strength threadlocking adhesive", label: "Medium Strength Threadlockers" },
-      { src: "/product-images/structural/two-part-epoxies-1280.webp", alt: "Two part structural epoxy adhesives", label: "Structural Epoxies" },
-      { src: "/product-images/sealants/rtv-silicone-sealants-1280.webp", alt: "Industrial RTV silicone sealants", label: "RTV Silicone Sealants" },
+      { src: "/product-images/threadlockers/loctite-243.jpeg", alt: "Red 250 ml bottle of Loctite 243 threadlocker", label: "Loctite 243 Threadlocker", fit: "product" },
+      { src: "/product-images/sealants/m-seal-clear-rtv-hd.jpeg", alt: "M-Seal Clear RTV gasket maker tube on its carton", label: "M-Seal Clear RTV Sealant", fit: "product" },
+      { src: "/product-images/structural/araldite-standard-hd.webp", alt: "Araldite Standard hardener and resin in white and blue jars", label: "Araldite Standard Epoxy", fit: "product" },
+      { src: "/product-images/general-purpose/fevicol-wood-range-hd.webp", alt: "Fevicol Hi-Per, SH and Marine adhesive containers side by side", label: "Fevicol Hi-Per, SH & Marine", fit: "product" },
+      { src: "/product-images/specialty/wd-40-multi-use-hd.webp", alt: "Four sizes of WD-40 Multi-Use spray cans with red caps", label: "WD-40 Multi-Use Product", fit: "product" },
+      { src: "/product-images/tapes/3m-vhb-hd.webp", alt: "Black 3M VHB tape with the red backing partly peeled away", label: "3M VHB Tape", fit: "product" },
     ],
   },
 };
