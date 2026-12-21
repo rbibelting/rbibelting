@@ -166,11 +166,11 @@ function BrochureRequestDialog({
     </Dialog>
   );
 }
-export function BrochureGrid({ brands }: { brands: string[] }) {
+export function BrochureGrid({ brands, maxItems = 8 }: { brands: string[]; maxItems?: number }) {
   const [selected, setSelected] = useState<string | null>(null);
   return <>
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {brands.slice(0, 8).map((brand) => {
+      {brands.slice(0, maxItems).map((brand) => {
         return <article key={brand} className="border border-border bg-background p-5">
           <Download className="text-primary" />
           <h3 className="mt-5 text-lg font-black">{brand}</h3>
