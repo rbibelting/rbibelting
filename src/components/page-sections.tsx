@@ -125,7 +125,7 @@ function BrochureRequestDialog({
         <DialogHeader>
           <p className="eyebrow">{pdf ? "Download catalogue" : "Request catalogue"}</p>
           <DialogTitle className="text-2xl">{brand}</DialogTitle>
-          <DialogDescription className="sr-only">{pdf ? "Complete the form to download the selected catalogue." : "Open an email draft requesting the selected catalogue."}</DialogDescription>
+          <DialogDescription className="sr-only">{pdf ? "Complete the form to download the selected catalogue." : "Send an email requesting the selected catalogue."}</DialogDescription>
         </DialogHeader>
         <form
           noValidate
@@ -159,7 +159,7 @@ function BrochureRequestDialog({
           </div>
           {!pdf && <p className="text-xs leading-5 text-muted-foreground">{formContent.contactDisclaimer}</p>}
           <Button type="submit" size="lg" className="h-12 w-full">
-            {pdf ? <><Download />Download PDF</> : <><Mail />Open email draft</>}
+            {pdf ? <><Download />Download PDF</> : <><Mail />Send via email</>}
           </Button>
         </form>
       </DialogContent>

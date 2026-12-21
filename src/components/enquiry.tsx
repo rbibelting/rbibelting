@@ -32,7 +32,7 @@ function buildMessage(details: EnquiryDetails) {
   return `Website enquiry\nName: ${clean(details.name, 100)}\nCompany: ${clean(details.company, 120)}\nPhone: ${clean(details.phone, 20)}\nEmail: ${clean(details.email, 200)}\nCategory: ${clean(details.category, 80)}\nRequirement: ${clean(details.requirement)}`;
 }
 
-export function EnquiryForm({ seed = {}, compact = false, hideWhatsApp = false, submitLabel = "Open email draft", variant = "product" }: { seed?: EnquirySeed; compact?: boolean; hideWhatsApp?: boolean; submitLabel?: string; variant?: "product" | "general" }) {
+export function EnquiryForm({ seed = {}, compact = false, hideWhatsApp = false, submitLabel = "Send via email", variant = "product" }: { seed?: EnquirySeed; compact?: boolean; hideWhatsApp?: boolean; submitLabel?: string; variant?: "product" | "general" }) {
   const formId = useId();
   const seedCategory = getEnquiryCategory(seed.category);
   const [error, setError] = useState("");

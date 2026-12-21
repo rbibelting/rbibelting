@@ -24,13 +24,13 @@ export function SubCategoryPage({pillar,sub}:{pillar:Pillar;sub:SubCategory}){co
   const pulleyAndBushPhotos = pillar.key === "power-transmission" && sub.slug === "pulleys-and-bushes"
     ? productPhotoShowcases["power-transmission/pulleys-and-bushes"]
     : undefined;
-  const couplingPhotos = pillar.key === "power-transmission" && sub.slug === "couplings"
-    ? productPhotoShowcases["power-transmission/couplings"]
+  const couplingPhotos = pillar.key === "automation" && sub.slug === "couplings"
+    ? productPhotoShowcases["automation/couplings"]
     : undefined;
   const accessoriesPhotos = pillar.key === "power-transmission" && sub.slug === "accessories"
     ? productPhotoShowcases["power-transmission/accessories"]
     : undefined;
-  const productIllustrations = (pillar.key === "automation" || pillar.key === "adhesives")
+  const productIllustrations = (pillar.key === "automation" || pillar.key === "adhesives") && sub.slug !== "couplings"
     ? productPhotoShowcases[`${pillar.key}/${sub.slug}`]
     : undefined;
   return <div className={`theme-${pillar.key}`}><PageHero kicker={pillar.name} title={sub.name} description={`${sub.short} We supply genuine branded products for maintenance, replacement and OEM requirements across India.`} image={images[pillar.image]} accent={pillar.key} compact/><section className="pattern-category py-20"><div className="site-container"><SectionHeading eyebrow="Available range" title={`${sub.name} product types`} text={isVBelts?"Select a product type to compare profiles, size guidance and typical applications.":"The range is organised by product type rather than individual SKU. Send the code or size you need for a direct match."}/>

@@ -11,7 +11,7 @@ export function BrandArtwork({ brand }: { brand: string }) {
       preserveAspectRatio="xMidYMid meet"
       role="img"
       aria-label={alt}
-      className="w-full max-h-full overflow-hidden"
+      className="h-[80px] w-[200px] max-h-full max-w-full overflow-hidden"
     >
       <image href={src} width={frame.width} height={frame.height} />
     </svg>
@@ -22,7 +22,7 @@ export function BrandArtwork({ brand }: { brand: string }) {
       loading="lazy"
       decoding="async"
       draggable={false}
-      className="size-full object-contain"
+      className="h-[80px] w-[200px] max-h-full max-w-full object-contain"
     />
   );
 }

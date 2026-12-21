@@ -1,5 +1,4 @@
 import classicalDivisionPhoto from "@/assets/v-belts/classical-clean.jpg";
-import coggedDivisionPhoto from "@/assets/v-belts/cogged-clean.jpg";
 import bandedPhoto from "@/assets/v-belts/banded-clean.jpg";
 import narrowPhoto from "@/assets/v-belts/narrow-clean.jpg";
 import rbInternationalLogo from "@/assets/rb-logo.jpeg";
@@ -14,7 +13,7 @@ const imageDescriptions: Record<string, string> = {
   "/product-images/structural/two-part-epoxies-1280.webp": "Two part structural epoxy adhesives",
   "/product-images/sealants/rtv-silicone-sealants-1280.webp": "Industrial RTV silicone sealants",
   [classicalDivisionPhoto]: "Classical wrapped V-belts for industrial drive systems",
-  [coggedDivisionPhoto]: "Raw-edge cogged V-belts with notched inner profiles",
+  "/product-images/division-cards/cogged-v-belts.png": "Raw-edge cogged V-belts with notched inner profiles",
   [bandedPhoto]: "Banded V-belts with multiple belt sections joined together",
   [narrowPhoto]: "Narrow-profile drive belts for compact industrial drives",
   "/product-images/conveyor-belts/pu-pvc-conveyor-belt.png": "PU and PVC conveyor belting for material handling",
@@ -74,11 +73,11 @@ export const divisionCardContent = {
 export const divisionCards: Record<PillarKey, { title: string; description: string; linkLabel: string; photos: readonly DivisionCardPhoto[] }> = {
   "power-transmission": {
     title: "Power Transmission",
-    description: "V-belts, timing belts, conveyor belts, pulleys and couplings. Fenner, Gates, Optibelt, PIX, Continental and more.",
+    description: "V-belts, timing belts, conveyor belts, pulleys and drive accessories. Fenner, Gates, Optibelt, PIX, Continental and more.",
     linkLabel: "Explore Belts & Drives",
     photos: [
       { src: classicalDivisionPhoto, alt: "Classical wrapped V-belts for industrial drives", label: "Classical V-Belts", fit: "contain" },
-      { src: coggedDivisionPhoto, alt: "Raw-edge cogged drive belts", label: "Cogged V-Belts", fit: "contain" },
+      { src: "/product-images/division-cards/cogged-v-belts.png", alt: "Raw-edge cogged drive belts", label: "Cogged V-Belts", fit: "contain" },
       { src: "/product-images/conveyor-belts/rubber-conveyor-belt.png", alt: "Rubber conveyor belting", label: "Rubber Conveyor Belts", fit: "contain" },
       { src: "/product-images/conveyor-belts/cleated-conveyor-belt.png", alt: "Cleated conveyor belt profile", label: "Cleated Conveyor Belts", fit: "contain" },
     ],
@@ -90,7 +89,7 @@ export const divisionCards: Record<PillarKey, { title: string; description: stri
     photos: [
       { src: "/product-images/linear-motion/ball-screws-1280.webp", alt: "Industrial ball screws for precision linear motion", label: "Ball Screws" },
       { src: "/product-images/linear-motion/linear-guideways-1280.webp", alt: "Linear guideways and carriages for automation equipment", label: "Linear Guideways" },
-      { src: "/product-images/robotics/tgp-series-1280.webp", alt: "TGP precision positioning stage for industrial automation", label: "Precision Positioning Stages" },
+      { src: "/product-images/division-cards/tgp-series-home.webp", alt: "TGP precision positioning stage for industrial automation", label: "Precision Positioning Stages" },
       { src: "/product-images/motors-and-drives/servo-motors-and-drives-1280.webp", alt: "Industrial servo motors and drives", label: "Servo Motors & Drives" },
     ],
   },
@@ -101,7 +100,7 @@ export const divisionCards: Record<PillarKey, { title: string; description: stri
     photos: [
       { src: "/product-images/threadlockers/loctite-243.jpeg", alt: "Red 250 ml bottle of Loctite 243 threadlocker", label: "Loctite 243 Threadlocker", fit: "product" },
       { src: "/product-images/sealants/m-seal-clear-rtv-hd.jpeg", alt: "M-Seal Clear RTV gasket maker tube on its carton", label: "M-Seal Clear RTV Sealant", fit: "product" },
-      { src: "/product-images/structural/araldite-standard-hd.webp", alt: "Araldite Standard hardener and resin in white and blue jars", label: "Araldite Standard Epoxy", fit: "product" },
+      { src: "/product-images/division-cards/araldite-standard-hd.webp", alt: "Araldite Standard hardener and resin in white and blue jars", label: "Araldite Standard Epoxy", fit: "product" },
       { src: "/product-images/general-purpose/fevicol-wood-range-hd.webp", alt: "Fevicol Hi-Per, SH and Marine adhesive containers side by side", label: "Fevicol Hi-Per, SH & Marine", fit: "product" },
       { src: "/product-images/specialty/wd-40-multi-use-hd.webp", alt: "Four sizes of WD-40 Multi-Use spray cans with red caps", label: "WD-40 Multi-Use Product", fit: "product" },
       { src: "/product-images/tapes/3m-vhb-hd.webp", alt: "Black 3M VHB tape with the red backing partly peeled away", label: "3M VHB Tape", fit: "product" },
@@ -146,7 +145,7 @@ export const footerQuickLinks = [
 export const footerProductLinks = [
   [{ label: "V-Belts", to: "/power-transmission/v-belts" }, { label: "Timing Belts", to: "/power-transmission/timing-belts" }],
   [{ label: "Conveyor Belts", to: "/power-transmission/conveyor-belts" }],
-  [{ label: "Pulleys", to: "/power-transmission/pulleys-and-bushes" }, { label: "Couplings", to: "/power-transmission/couplings" }],
+  [{ label: "Pulleys", to: "/power-transmission/pulleys-and-bushes" }],
   [{ label: "Ball Screws & Linear Motion", to: "/automation/linear-motion" }],
   [{ label: "Servo Motors & Drives", to: "/automation/motors-and-drives" }],
   [{ label: "Loctite, Pidilite & 3M Adhesives", to: "/adhesives" }],
@@ -161,14 +160,14 @@ export const brochureDownloads: Record<string, string> = {
   Mitsuboshi: "/catalogues/mitsuboshi.pdf",
 };
 export const brochureBrandReplacements: Record<string, string> = { Carlisle: "Mitsuboshi" };
-// Verified public company details shared by structured data. Placeholder social links are excluded.
+// Verified public company details shared by structured data.
 export const websiteIdentity = {
   url: "https://www.rbibelting.com",
   name: "RB International Belting & Automation",
   description: "Industrial power transmission products, automation components and industrial adhesives supplied from Pune across India and export markets.",
   telephone: ["+918788195839", "+919890961752"] as const,
   email: [footerContact.email] as const,
-  socialProfiles: ["https://www.instagram.com/rbibelting/"],
+  socialProfiles: ["https://www.instagram.com/rbibelting/", "https://www.linkedin.com/company/rbtraders-pune", "https://www.facebook.com/rbtraderspune"],
   address: {
     streetAddress: "Shop No 5, Kamath Complex, Telco Road, Landewadi, Bhosari Industrial Estate",
     addressLocality: "Pune",
@@ -297,6 +296,8 @@ export const productPhotoShowcases: Record<string, readonly ProductShowcasePhoto
   ],
   "adhesives/specialty": [
     { image: "/product-images/specialty/wd-40-multi-use-hd.webp", title: "WD-40 Multi-Use Product", note: "", alt: "Four sizes of WD-40 Multi-Use spray cans with red caps" },
+    { image: "/product-images/specialty/crc-fast-stick.jpeg", title: "CRC Fast Stick Adhesive", note: "", alt: "CRC Fast Stick industrial multipurpose spray adhesive" },
+    { image: "/product-images/specialty/crc-belt-grip.jpeg", title: "CRC Belt Grip", note: "", alt: "CRC Belt Grip specialty belt dressing spray" },
     { image: "/product-images/specialty/loctite-lb-8713-hd.webp", title: "Loctite LB 8713 Super Penetrating Oil", note: "", alt: "Silver Loctite LB 8713 aerosol can with a red straw" },
     { image: "/product-images/specialty/wd-40-contact-cleaner-hd.webp", title: "WD-40 Specialist Contact Cleaner", note: "", alt: "WD-40 Specialist Contact Cleaner with a red spray head" },
     { image: "/product-images/specialty/loctite-sf-7039-hd.webp", title: "Loctite SF 7039 Contact Cleaner", note: "", alt: "Green Loctite SF 7039 spray can with a silver cap" },
@@ -336,6 +337,11 @@ export const productPhotoShowcases: Record<string, readonly ProductShowcasePhoto
     { image: "/product-images/sealants/m-seal-clear-rtv-hd.jpeg", bounds: [3, 15, 94, 73, 1.5], title: "M-Seal Clear RTV Silicone Sealant", note: "", alt: "M-Seal Clear RTV gasket maker tube on its carton" },
     { image: "/product-images/sealants/anabond-666t-plus-hd.jpeg", bounds: [3, 30, 94, 42, 1.5], title: "Anabond 666T Plus Gasket Maker", note: "", alt: "Red 100 g box of Anabond 666T Plus automotive RTV silicone gasket maker" },
     { image: "/product-images/sealants/aerol-rtv-hd.jpeg", bounds: [11, 1, 78, 97, 1], title: "Aerol RTV Silicone Sealants", note: "", alt: "Aerol GPA, PSA and PSN silicone cartridges with a tube and carton" },
+    { image: "/product-images/sealants/boss-396-silicone.jpg", title: "BOSS 396 Silicone", note: "", alt: "BOSS Products 396 Neutral Plus silicone sealant cartridge" },
+    { image: "/product-images/sealants/boss-813-firestop.jpg", title: "BOSS 813+ Firestop", note: "", alt: "BOSS Products 813+ polyurethane firestop foam can" },
+    { image: "/product-images/sealants/boss-acry-seal.jpg", title: "BOSS Acry Seal", note: "", alt: "BOSS Products Acry Seal mould-resistant acrylic sealant cartridge" },
+    { image: "/product-images/sealants/boss-flexsil.png", title: "BOSS Flexsil Silicone", note: "", alt: "BOSS Products Flexsil silicone sealant cartridge" },
+    { image: "/product-images/sealants/boss-rapid-fix.png", title: "BOSS Rapid Fix", note: "", alt: "BOSS Products Rapid Fix permanently elastic sealant cartridge" },
   ],
   "adhesives/threadlockers": [
     { image: "/product-images/threadlockers/loctite-243.jpeg", bounds: [32, 7, 36, 86, 1], title: "Loctite 243 Medium Strength Threadlocker", note: "", alt: "Red 250 ml bottle of Loctite 243 threadlocker" },
@@ -360,6 +366,11 @@ export const productPhotoShowcases: Record<string, readonly ProductShowcasePhoto
     { image: "/product-images/motors-and-drives/servo-motors-and-drives-1280.webp", title: "Servo Motors & Drives", note: "", alt: "Servo motor beside a drive with a red display and green terminals." },
     { image: "/product-images/motors-and-drives/stepper-motors-1280.webp", title: "Stepper Motors", note: "", alt: "Stepper motor beside a driver with a bundle of colored wires." },
     { image: "/product-images/motors-and-drives/gearbox-pab-ppg-ppga-1280.webp", title: "Gearbox PAB/PPG/PPGA Series", note: "", alt: "Silver gearbox with a projecting shaft and a flanged opening." },
+    { image: "/product-images/motors-and-drives/bg-201s.png", title: "BG-201S", note: "", alt: "BG-201S motor driven roller controller with terminal connections and configuration switches." },
+    { image: "/product-images/motors-and-drives/conveyor-accessories.png", title: "Conveyor Accessories", note: "", alt: "Conveyor accessories including cylindrical motorized rollers with cables." },
+    { image: "/product-images/motors-and-drives/ds-400.png", title: "DS-400", note: "", alt: "DS-400 motor driven roller controller with labeled terminals and switches." },
+    { image: "/product-images/motors-and-drives/gwt-a01-ba-201s.png", title: "GWT-A01 (BA-201S)", note: "", alt: "GWT-A01 BA-201S controller with speed dial, terminals and configuration switches." },
+    { image: "/product-images/motors-and-drives/gwt-s400-high-voltage-type.png", title: "GWT-S400 (High-Voltage Type)", note: "", alt: "GWT-S400 high-voltage controller shown from the front and rear." },
   ],
   "automation/robotics": [
     { image: "/product-images/robotics/tgp-series-1280.webp", title: "TGP Series", note: "", alt: "Linear stage with an exposed screw and a central carriage." },
@@ -369,18 +380,20 @@ export const productPhotoShowcases: Record<string, readonly ProductShowcasePhoto
     { image: "/product-images/robotics/tgb-series-1280.webp", title: "TGB Series", note: "", alt: "Front view of a linear stage with a central carriage and black bellows." },
     { image: "/product-images/robotics/mono-stage-systems-1280.webp", title: "Mono Stage Systems", note: "", alt: "Compact motor-driven linear stage with a sliding carriage." },
   ],
-  "power-transmission/couplings": [
-    { image: "/product-images/couplings/01_eurogrip_flexible_couplings.png", title: "Eurogrip Flexible Couplings", note: "", alt: "Flexible coupling assembly with metal hubs and a dark central flexible element." },
-    { image: "/product-images/couplings/02_servo_couplings.png", title: "Servo Couplings", note: "", alt: "Metal shaft coupling with a flexible bellows center section." },
-    { image: "/product-images/couplings/03_encoder_couplings.png", title: "Encoder Couplings", note: "", alt: "Compact metal shaft coupling with a narrow flexible center section." },
-    { image: "/product-images/couplings/04_star_couplings.png", title: "Star Couplings", note: "", alt: "Coupling with two metal hubs joined by a visible red and yellow elastomer insert." },
-    { image: "/product-images/couplings/05_sp_wrap_flex_spider_couplings.png", title: "S-P Wrap Flex / Spider Couplings", note: "", alt: "Flexible coupling with metal hubs and a dark elastomer spider element." },
-    { image: "/product-images/couplings/06_hrc_couplings.png", title: "HRC Couplings", note: "", alt: "Heavy-duty flexible coupling with a dark elastomer insert and metal hubs." },
-    { image: "/product-images/couplings/07_cushion_star_couplings.png", title: "Cushion Star Couplings", note: "", alt: "Coupling assembly with a dark cushioned elastomer center between metal hubs." },
-    { image: "/product-images/couplings/08_pin_bush_couplings.png", title: "Pin-bush Couplings", note: "", alt: "Flanged coupling with visible connecting pins and bushes between the halves." },
-    { image: "/product-images/couplings/09_tyre_couplings.png", title: "Tyre Couplings", note: "", alt: "Flexible tyre-style coupling element fitted between two metal flanges." },
-    { image: "/product-images/couplings/10_gear_couplings.png", title: "Gear Couplings", note: "", alt: "Metal gear coupling assembly with a central enclosed coupling section." },
-    { image: "/product-images/couplings/11_resilient_grid_couplings.png", title: "Resilient Grid Couplings", note: "", alt: "Metal coupling with a visible serpentine spring grid element inside its housing." },
+  "automation/couplings": [
+    { image: "/product-images/couplings/bellows-coupling-steel-body.jpg", title: "Bellows Coupling Steel Body", note: "", alt: "Bellows coupling with a steel body and flexible metal bellows." },
+    { image: "/product-images/couplings/bellows-coupling.jpg", title: "Bellows Coupling", note: "", alt: "Blue and silver bellows couplings with flexible slotted bodies." },
+    { image: "/product-images/couplings/clamping-type-diaphragm-coupling.jpg", title: "Clamping Type Diaphragm Coupling", note: "", alt: "Black clamping type diaphragm coupling with layered metal diaphragms." },
+    { image: "/product-images/couplings/expansion-sleeve-bellows-coupling.jpg", title: "Expansion Sleeve Bellows Coupling", note: "", alt: "Silver expansion sleeve bellows coupling with a long flexible bellows section." },
+    { image: "/product-images/couplings/expansion-sleeve-diaphragm-coupling.jpg", title: "Expansion Sleeve Diaphragm Coupling", note: "", alt: "Expansion sleeve diaphragm coupling with silver hubs and a black center element." },
+    { image: "/product-images/couplings/expansion-sleeve-plum-blossom-coupling.jpg", title: "Expansion Sleeve Plum Blossom Coupling", note: "", alt: "Expansion sleeve plum blossom coupling with silver hubs and diaphragm plates." },
+    { image: "/product-images/couplings/fonts-coupling.jpg", title: "Fonts Coupling", note: "", alt: "Blue flexible coupling with a central metal insert." },
+    { image: "/product-images/couplings/keyway-top-screw-diaphragm-coupling.jpg", title: "Keyway Top Screw Diaphragm Coupling", note: "", alt: "Black diaphragm coupling with a keyway top screw and metal plates." },
+    { image: "/product-images/couplings/parallel-cutting-coupling.jpg", title: "Parallel Cutting Coupling", note: "", alt: "Silver parallel cutting couplings with slotted cylindrical bodies." },
+    { image: "/product-images/couplings/plum-blossom-coupling.jpg", title: "Plum Blossom Coupling", note: "", alt: "Silver plum blossom coupling with a red elastomer insert." },
+    { image: "/product-images/couplings/plum-blossom-pad.jpg", title: "Plum Blossom Pad", note: "", alt: "Red six-lobed plum blossom coupling pad." },
+    { image: "/product-images/couplings/spring-coupling.jpg", title: "Spring Coupling", note: "", alt: "Silver spring coupling with flexible metal plates between its hubs." },
+    { image: "/product-images/couplings/universal-joint-coupling.jpg", title: "Universal Joint Coupling", note: "", alt: "Silver universal joint coupling with a cross-style joint and clamping hubs." },
   ],
   "power-transmission/pulleys-and-bushes": [
     { image: "/product-images/pulleys-and-bushes/timing-pulley.jpg", title: "Timing Pulleys", note: "", alt: "Machined silver timing pulley with a toothed rim, flanges and central keyed bore." },
@@ -488,6 +501,8 @@ export const brandLogos: Record<string, BrandLogo> = {
   "Amico": { src: "/brand-logos/amico.jpg" },
   "Speb 7": { src: "/brand-logos/speb7.png", fit: "cover" },
   "WD-40": { src: "/brand-logos/wd40.avif" },
+  "CRC": { src: "/brand-logos/crc.jpg", fit: "contain" },
+  "BOSS Products": { src: "/brand-logos/boss-products.svg", fit: "contain" },
   "Arofine Polymers": { src: "/brand-logos/arofine-polymers.png", fit: "cover" },
   "SAV Chemicals": { src: "/brand-logos/sav-chemicals.png", fit: "cover" },
   "Atul": { src: "/brand-logos/atul.svg" },
@@ -509,6 +524,7 @@ export const brandLogos: Record<string, BrandLogo> = {
   "HIWIN": { src: "/brand-logos/hiwin.png" },
   "Rexroth": { src: "/brand-logos/rexroth.png" },
   "ROBOT": { src: "/brand-logos/robot.jpeg", scale: 1.65 },
+  "SZ-ROLLER": { src: "/brand-logos/sz-roller.svg", fit: "contain" },
   "RB International Belting & Automation": { src: rbInternationalLogo },
 };
 const brandLogoAliases: Record<string, string> = {
@@ -537,6 +553,8 @@ export const brandLogoAltText: Record<string, string> = {
   "Amico": "Amico logo — industrial adhesives",
   "Speb 7": "Speb 7 logo — adhesives and maintenance chemicals",
   "WD-40": "WD-40 logo — lubricants and maintenance products",
+  "CRC": "CRC Industries logo — specialty maintenance chemicals",
+  "BOSS Products": "BOSS Products logo — industrial adhesive and maintenance products",
   "Arofine Polymers": "Arofine Polymers logo — adhesives and maintenance chemicals",
   "SAV Chemicals": "SAV Chemicals logo — industrial adhesives and chemicals",
   "Atul": "Atul logo — industrial bonding products",
@@ -558,6 +576,7 @@ export const brandLogoAltText: Record<string, string> = {
   "HIWIN": "HIWIN logo — linear motion products",
   "Rexroth": "Rexroth logo — industrial automation products",
   "ROBOT": "ROBOT logo — linear motion technology",
+  "SZ-ROLLER": "SZ-ROLLER logo — automation and roller systems",
   "RB International Belting & Automation": "RB International Belting & Automation logo",
 };
 export const getBrandLogoAlt = (brand: string) =>
@@ -877,25 +896,25 @@ export const describeType=(name:string)=>typeDescriptions[name] ?? `${name} for 
 const sub=(slug:string,name:string,short:string,types:string[],brands:string[],applications:string):SubCategory=>({slug,name,short,types,brands,applications});
 const beltBrands=["Gates","Megadyne","Optibelt","Continental ContiTech","Goodyear","Bando"];
 export const pillars: Record<PillarKey,Pillar> = {
- "power-transmission": { key:"power-transmission",name:"Power Transmission",kicker:"Belts & Drives",image:"power",description:"Belts, pulleys, couplings and tools that keep production lines moving, from one-off replacements to complete drive packages.",brands:["Fenner","Gates","Optibelt","Goodyear Eagle NRG","Continental ContiTech","Megadyne","Carlisle","PIX","Hutchinson","Mitsuboshi","Bando","Nitta","Habasit"],subcategories:[
+ "power-transmission": { key:"power-transmission",name:"Power Transmission",kicker:"Belts & Drives",image:"power",description:"Belts, pulleys and tools that keep production lines moving, from one-off replacements to complete drive packages.",brands:["Fenner","Gates","Optibelt","Goodyear Eagle NRG","Continental ContiTech","Megadyne","Carlisle","PIX","Hutchinson","Mitsuboshi","Bando","Nitta","Habasit"],subcategories:[
   sub("v-belts","V-Belts","Classical, narrow, cogged, banded and variable speed V-belts for industrial drives.",["Classical V-Belts","Narrow V-Belts","Micro V-Belts","Banded V-Belts","Variable Speed Belts","Link/Nutlink V-Belts","Cogged V-Belts"],beltBrands,"Air Compressors | Centrifugal Pumps | Submersible Pumps | Blowers & Exhaust Fans | Lathe Machines | Milling Machines | Grinding Machines | Textile Looms | Packaging Machines | Conveyor Drives | Crushers & Mixers | HVAC Units | Diesel Generators | Printing Machines | Rice Mill Equipment | Sugar Cane Crushers | Flour Mill Machines | CNC/VMC/SPM Machines"),
   sub("timing-belts","Timing Belts","Rubber and PU synchronous belts in CTB, HTD, STD and PowerGrip GT profiles, including Poly Chain GT and Eagle PD options for compact, high-torque drives. PU profiles include T and AT pitches.",["Rubber Timing Belts","PU Timing Belts","PU Coated Timing Belts","Eagle PD Timing Belts","Gates Polychain GT Carbon","Gates Polyflex JB","HTD Belts","Special Timing Belts"],beltBrands,"CNC Routers & Machines | Pick-and-Place Systems | Packaging Lines | Labelling Machines | Printing Presses | Bottling & Filling Lines | Paper Converting Machines | Textile Spinning Frames | Injection Moulding Machines | Medical Diagnostic Equipment | 3D Printers | Laser Cutting Machines | Automatic Doors & Gates | Vending Machines | CNC/VMC/SPM Machines"),
   sub("conveyor-belts","Conveyor Belts","PU, PVC, modular, rubber and food-grade belts for material movement.",["General Purpose Conveyor Belts","PVC Conveyor Belts","PU Conveyor Belts","Both Side Fabric Conveyor Belts","Cleated & Sidewall Conveyor Belts","Diamond PVC Conveyor Belts","Ruff-Tuff Conveyor Belts","PVC V-Guide Center Profile","Cotton Conveyor Belts","Teflon Conveyor Belts","Rubber Conveyor Belts","Sugar Boiler Belts","Stone Crusher Belts","Bucket Elevator Belts","Alligator Joint Belts"],["Megadyne","Habasit","Polymaxx","Continental ContiTech"],"Food Processing Lines | Pharmaceutical Conveyance | Airport Baggage Handling | Warehouse Sorting | Bottling Plants | Cement & Mining Transport | Packaging End-of-Line | Logistics & Distribution | Grain & Agro Processing | Solar Panel Manufacturing | Automotive Assembly Lines | Electronics & PCB Assembly | Beverage & Dairy Canning | Bakery & Confectionery Lines | Seafood & Meat Processing | Corrugated Box & Paper | Textile & Garment Handling | E-Commerce Parcel Sorting | Tyre & Rubber Plants"),
   sub("caterpillar-belts","Caterpillar Belts","Caterpillar haul-off belts for gripping and pulling extruded products through production lines.",["Flat Caterpillar / Feeder Belts","Grooved / Dual-Sided Grooved Belts","Ribbed Caterpillar Belts","Chain Conveyor / Ribbed Caterpillar Belts"],[],"Plastic Pipe & Tube Extrusion | Internet Optic Fibre | Drip Irrigation Systems | Wire & Cable Manufacturing | Aluminium & Steel Profile Extrusion | Rubber Hose & Profile Lines | Wood-Plastic Composite & PVC Profiles | Packaging & Sheet Extrusion Lines"),
   sub("flat-belts","Flat Belts","High-efficiency flat transmission, steel cord, round PU and woven belts.",["Flat Transmission Belts","Steel Cord Flat Belts","Round PU Cords/Belts","Woven Belts"],["Megadyne","Hutchinson","Polymaxx"],"High-Speed Spindle Drives | Woodworking Planers & Saws | Textile Ring Frames | Paper Mill Rollers | Polishing & Buffing Machines | Leather Processing Equipment | Card Clothing Machines | Light-Duty Conveying | Envelope & Stationery Machines | Tobacco Processing Equipment"),
   sub("pulleys-and-bushes","Timing Pulleys, V-Pulleys & Bushes","Precision timing and V-pulleys with taper lock and keyless bushes.",["Timing Pulleys","CI Timing Pulleys","V-Pulleys","Taper Lock Bushes","Keyless Bushes"],["Fenner","Gates","PIX"],"HVAC Blowers & Exhaust Fans | Industrial Air Compressors | Centrifugal & Process Pumps | Conveyor Head & Tail Drives | CNC & Machine Tool Spindles | Packaging & Indexing Machinery | Crushers & Vibrating Screens | Textile Spinning & Weaving Looms | High-Torque Gearbox Reducers | Automated Robotics & Linear Actuators"),
-  sub("couplings","Couplings","Flexible, servo and encoder couplings for reliable shaft connection.",["Eurogrip Flexible Couplings","Servo Couplings","Encoder Couplings","Star Couplings","S-P Wrap Flex / Spider Couplings","Cushion Star Couplings","HRC Couplings","Pin-bush Couplings","Tyre Couplings","Gear Couplings","Resilient Grid Couplings"],["Gates","Fenner","Polymaxx"],"Motor-to-Gearbox Connections | Servo Motor Shaft Linkage | Encoder Feedback Systems | CNC Spindle Drives | Pump-to-Motor Coupling | Conveyor Drive Units | Stepper Motor Assemblies | Precision Positioning Systems"),
   sub("accessories","Accessories & Tools","Tension testers, maintenance tools, cleaners and rust preventives.",["Belt Tension Testers","Maintenance Tools","Rust Preventives & Cleaners","Digital Tension Meter","X’Align Laser-guided Pulley Alignment Tool","PIX Service Kit","Collapsible Belt Length Measure","Belt Length Measurer","Analog Tension Tester","Belt Profile Gauge","PIX Belt Kit","Pulley Gauges","PIX Pentagon (Poly-V Belt Gauge)","PIX Pentagon (Timing Belt Gauges)","Banded Pulley Gauges"],["Gates","Fenner","WD-40","CRC"],"Belt Tension Measurement (all belt types) | Preventive Maintenance Checks | Belt Installation & Alignment | Rust Prevention on Shafts, Pulleys & Machine Surfaces | Bearing & Coupling Cleanup | Drive System Inspection") ]},
- automation:{key:"automation",name:"Automation & Motion Control",kicker:"Precision components",image:"automation",description:"Linear motion, robotics, motors and controllers for machine builders and production teams upgrading speed, accuracy and repeatability.",brands:["TOCO","THK","HIWIN","ROBOT","RB International Belting & Automation"],subcategories:[
-  sub("linear-motion","Linear Motion Systems","Ball screws, guideways, shafts and rack systems for accurate movement.",["Ball Screws","Ball Screw Support Units","Linear Guideways","Linear Shafts","Racks & Pinions"],["Mitsubishi","Polymaxx","RB International Belting & Automation"],"CNC Milling Machines | CNC Routers (Wood, Stone, Metal) | Laser Cutting Machines | Plasma Cutting Tables | 3D Printers (Industrial) | Pick-and-Place Gantries | Wafer Handling (Electronics) | PCB Drilling Machines | Coordinate Measuring Machines (CMM) | Engraving Machines | Glass Cutting Tables | Die Cutting Machines"),
-  sub("robotics","Gantry Robots & Actuators","Gantry robot systems and linear actuators for automated handling.",["TGP Series","XYTH Series","TGH Series","TGPS Series","TGB Series","Mono Stage Systems"],["Mitsubishi","Polymaxx","RB International Belting & Automation"],"Automated Assembly Lines | Material Handling Gantries | Palletizing Systems | Cartesian Pick-and-Place | Dispensing & Gluing Systems | Welding Automation | Sorting & Grading Lines | Vision-Guided Inspection Stations | Loading/Unloading Automation | Multi-Axis Positioning Systems"),
-  sub("motors-and-drives","Motors & Drives","Servo, stepper and precision gearbox solutions for controlled motion.",["Servo Motors & Drives","Stepper Motors","Gearbox PAB/PPG/PPGA Series"],["Mitsubishi","Polymaxx","RB International Belting & Automation"],"CNC Machine Spindles | Robotic Arm Joints | Conveyor Speed Control | Packaging Machine Indexing | Textile Winding Machines | Label Applicators | Rotary Tables | Automatic Sliding Doors | Semiconductor Equipment | Pump & Fan Variable Speed Control | Elevator & Lift Systems"),
-  sub("controllers","Controllers","CNC and DSP controllers for coordinated industrial machine control.",["CNC Controllers","DSP Controllers"],["Mitsubishi","Polymaxx","RB International Belting & Automation"],"CNC Router Control (3-axis, 4-axis) | CNC Engraving Machines | Woodworking CNC Centres | Stone Cutting CNC | Mould Processing CNC | Manual Pulse Generator (MPG) Handwheels for CNC | DSP Offline Control Units | Motion Control Interface Boards") ]},
- adhesives:{key:"adhesives",name:"Industrial Adhesives & Chemicals",kicker:"RB International Belting & Automation",image:"adhesives",description:"A complete MRO range covering threadlocking, sealing, structural bonding, tapes, cleaners and specialty maintenance chemicals.",brands:["Pidilite","Loctite","3M","Anabond","Araldite","Amico","Polymaxx","Speb 7","WD-40","Arofine Polymers","SAV Chemicals","Atul","Metlok"],subcategories:[
+ automation:{key:"automation",name:"Automation & Motion Control",kicker:"Precision components",image:"automation",description:"Linear motion, robotics, motors, couplings and controllers for machine builders and production teams upgrading speed, accuracy and repeatability.",brands:["TOCO","THK","HIWIN","ROBOT","SZ-ROLLER","RB International Belting & Automation"],subcategories:[
+  sub("linear-motion","Linear Motion Systems","Ball screws, guideways, shafts and rack systems for accurate movement.",["Ball Screws","Ball Screw Support Units","Linear Guideways","Linear Shafts","Racks & Pinions"],["Mitsubishi","RB International Belting & Automation"],"CNC Milling Machines | CNC Routers (Wood, Stone, Metal) | Laser Cutting Machines | Plasma Cutting Tables | 3D Printers (Industrial) | Pick-and-Place Gantries | Wafer Handling (Electronics) | PCB Drilling Machines | Coordinate Measuring Machines (CMM) | Engraving Machines | Glass Cutting Tables | Die Cutting Machines"),
+  sub("robotics","Gantry Robots & Actuators","Gantry robot systems and linear actuators for automated handling.",["TGP Series","XYTH Series","TGH Series","TGPS Series","TGB Series","Mono Stage Systems"],["Mitsubishi","RB International Belting & Automation"],"Automated Assembly Lines | Material Handling Gantries | Palletizing Systems | Cartesian Pick-and-Place | Dispensing & Gluing Systems | Welding Automation | Sorting & Grading Lines | Vision-Guided Inspection Stations | Loading/Unloading Automation | Multi-Axis Positioning Systems"),
+  sub("motors-and-drives","Motors & Drives","Servo, stepper and precision gearbox solutions for controlled motion.",["Servo Motors & Drives","Stepper Motors","Gearbox PAB/PPG/PPGA Series","Motor Driven Roller","Drum Motor","Drive Card for MDR"],["Mitsubishi","SZ-ROLLER","RB International Belting & Automation"],"CNC Machine Spindles | Robotic Arm Joints | Conveyor Speed Control | Packaging Machine Indexing | Textile Winding Machines | Label Applicators | Rotary Tables | Automatic Sliding Doors | Semiconductor Equipment | Pump & Fan Variable Speed Control | Elevator & Lift Systems"),
+  sub("couplings","Couplings","Flexible, servo and encoder couplings for reliable shaft connection.",["Eurogrip Flexible Couplings","Servo Couplings","Encoder Couplings","Star Couplings","S-P Wrap Flex / Spider Couplings","Cushion Star Couplings","HRC Couplings","Pin-bush Couplings","Tyre Couplings","Gear Couplings","Resilient Grid Couplings"],["Gates","Fenner","PIX"],"Motor-to-Gearbox Connections | Servo Motor Shaft Linkage | Encoder Feedback Systems | CNC Spindle Drives | Pump-to-Motor Coupling | Conveyor Drive Units | Stepper Motor Assemblies | Precision Positioning Systems"),
+  sub("controllers","Controllers","CNC and DSP controllers for coordinated industrial machine control.",["CNC Controllers","DSP Controllers"],["Mitsubishi","RB International Belting & Automation"],"CNC Router Control (3-axis, 4-axis) | CNC Engraving Machines | Woodworking CNC Centres | Stone Cutting CNC | Mould Processing CNC | Manual Pulse Generator (MPG) Handwheels for CNC | DSP Offline Control Units | Motion Control Interface Boards") ]},
+ adhesives:{key:"adhesives",name:"Industrial Adhesives & Chemicals",kicker:"RB International Belting & Automation",image:"adhesives",description:"A complete MRO range covering threadlocking, sealing, structural bonding, tapes, cleaners and specialty maintenance chemicals.",brands:["Pidilite","Loctite","3M","Anabond","Araldite","Amico","Polymaxx","Speb 7","WD-40","CRC","BOSS Products","MxBon","Arofine Polymers","SAV Chemicals","Atul","Metlok"],subcategories:[
   sub("threadlockers","Threadlockers & Retaining Compounds","Lock fasteners and secure cylindrical assemblies against vibration.",["Medium Strength Threadlockers","High Strength Threadlockers","Bearing Retainers","Flange Sealants"],["Loctite","Anabond","3M"],"Bolt & Nut Assemblies (all machinery) | Stud Locking on Engines & Pumps | Bearing Retaining on Shafts | Cylindrical Part Fixing | Set Screw Locking | Hydraulic Fitting Sealing | Electrical Panel Fastener Locking"),
-  sub("sealants","Silicone Sealants & Gasket Makers","Flexible sealing and formed-in-place gasketing for industrial assemblies.",["RTV Silicone Sealants","Gasket Makers","High Temperature Sealants"],["Boss Silicone","Anabond","Polymaxx"],"Flange Sealing on Pumps & Compressors | Gearbox Gasket Replacement | Engine Covers & Oil Pans | HVAC Duct Sealing | Electrical Enclosure Sealing | Pipe Joint Sealing | Windshield & Glass Bonding | Cold Room & Clean Room Sealing"),
-  sub("structural","Structural & Epoxy Adhesives","High-strength bonding for metal, composite, plastic and repair work.",["Two-Part Epoxies","Structural Acrylics","Metal Repair Compounds","Industrial Bonding Adhesives"],["Araldite","Lapox","Loctite","Lord Adhesive","Bond Tide","Metlok","MxBon"],"Metal-to-Metal Bonding | Broken Part Repair | Fixture & Jig Assembly | Machine Base Grouting & Levelling | Crack Filling in Castings | Composite Material Bonding | Tool & Die Repair | Pipe & Tank Leak Repair"),
-  sub("general-purpose","General Purpose & Wood Adhesives","Reliable bonding products for wood, maintenance and rapid repairs.",["Wood Adhesives","Instant Adhesives","Construction Chemicals","Contact Adhesives"],["Fevicol","Pidilite IBS","Fevi Kwik","Dr. Fixit","Polygrip"],"Furniture Assembly | Plywood & Laminate Bonding | Packaging Box Making | POP & Interior Work | Tile & Flooring Fixing | Waterproofing Applications | Shoe & Leather Bonding | Paper & Carton Sealing"),
+  sub("sealants","Silicone Sealants & Gasket Makers","Flexible sealing and formed-in-place gasketing for industrial assemblies.",["RTV Silicone Sealants","Gasket Makers","High Temperature Sealants"],["Boss Silicone","BOSS Products","Anabond","Polymaxx"],"Flange Sealing on Pumps & Compressors | Gearbox Gasket Replacement | Engine Covers & Oil Pans | HVAC Duct Sealing | Electrical Enclosure Sealing | Pipe Joint Sealing | Windshield & Glass Bonding | Cold Room & Clean Room Sealing"),
+  sub("structural","Structural & Epoxy Adhesives","High-strength bonding for metal, composite, plastic and repair work.",["Two-Part Epoxies","Structural Acrylics","Metal Repair Compounds","Industrial Bonding Adhesives"],["Araldite","Lapox","Loctite","Lord Adhesive","Bond Tide","Metlok","MxBon","BOSS Products"],"Metal-to-Metal Bonding | Broken Part Repair | Fixture & Jig Assembly | Machine Base Grouting & Levelling | Crack Filling in Castings | Composite Material Bonding | Tool & Die Repair | Pipe & Tank Leak Repair"),
+  sub("general-purpose","General Purpose & Wood Adhesives","Reliable bonding products for wood, maintenance and rapid repairs.",["Wood Adhesives","Instant Adhesives","Construction Chemicals","Contact Adhesives"],["Fevicol","Pidilite IBS","Fevi Kwik","Dr. Fixit","Polygrip","BOSS Products"],"Furniture Assembly | Plywood & Laminate Bonding | Packaging Box Making | POP & Interior Work | Tile & Flooring Fixing | Waterproofing Applications | Shoe & Leather Bonding | Paper & Carton Sealing"),
   sub("specialty","Specialty Chemicals & MRO","Cleaners, lubricants, rust preventives, putties and maintenance products.",["Penetrating Lubricants","Electrical Cleaners","Steel Putty","Hot Melt Adhesives","Rust Preventives"],["WD-40","CRC","Speb 7","M-Seal","Arofine Polymers","SAV Chemicals"],"Rust Removal from Machine Surfaces | Bolt & Nut Loosening (Seized Parts) | Contact Cleaning on Electrical Panels | Mould Release Applications | General Lubrication & Penetration | Quick Metal Repair (M-Seal) | Moisture Displacement on Electrical Components | Preventive Spray Coating on Exposed Metal"),
   sub("tapes","Industrial Tapes & Compounds","Industrial tapes and compounds for fixing, masking, sealing and protection.",["Double-Sided Tapes","Foam Tapes","Masking Tapes","Specialty Compounds"],["3M","Polymaxx"],"Surface Mounting & Bonding (replacing screws) | Electrical Insulation & Wrapping | Masking during Paint & Coating | Packaging & Carton Sealing | Floor Marking in Factories | Nameplate & Label Mounting | Heat Shielding & Insulation Wrapping") ]}
 };
@@ -1129,7 +1148,7 @@ export const industryProductLinks = {
   "Cement, Mining & Heavy Industries": [
     { name: "Conveyor Belts", to: productRangePopup("power-transmission", "conveyor-belts") },
     { name: "V-Belts", to: productRangePopup("power-transmission", "v-belts") },
-    { name: "Couplings", to: productRangePopup("power-transmission", "couplings") },
+    { name: "Couplings", to: productRangePopup("automation", "couplings") },
   ],
   "Logistics, Warehousing & Material Handling": [
     { name: "Conveyor Belts", to: productRangePopup("power-transmission", "conveyor-belts") },

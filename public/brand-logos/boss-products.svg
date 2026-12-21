@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" role="img" aria-labelledby="title desc">
+  <title id="title">BOSS Products</title>
+  <desc id="desc">BOSS Products logo</desc>
+  <rect width="700" height="300" fill="#f7f7f7"/>
+  <rect x="48" y="48" width="604" height="204" fill="#202126" stroke="#ffd443" stroke-width="12"/>
+  <text x="350" y="173" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="116" font-weight="900" letter-spacing="-4" fill="#ffd443">BOSS<tspan baseline-shift="super" font-size="28" letter-spacing="0">®</tspan></text>
+  <text x="350" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="10" fill="#ffd443">PRODUCTS</text>
+</svg>

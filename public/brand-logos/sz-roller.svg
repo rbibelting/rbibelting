@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" role="img" aria-labelledby="title desc">
+  <title id="title">SZ-ROLLER</title>
+  <desc id="desc">SZ-ROLLER automation logo</desc>
+  <rect width="700" height="500" fill="#fff"/>
+  <g fill="#138899" transform="translate(350 245)">
+    <g>
+      <rect x="-24" y="-170" width="48" height="92" rx="3"/>
+      <rect x="-24" y="78" width="48" height="92" rx="3" transform="rotate(45)"/>
+      <rect x="-24" y="78" width="48" height="92" rx="3" transform="rotate(90)"/>
+      <rect x="-24" y="78" width="48" height="92" rx="3" transform="rotate(135)"/>
+      <rect x="-24" y="78" width="48" height="92" rx="3" transform="rotate(180)"/>
+      <rect x="-24" y="78" width="48" height="92" rx="3" transform="rotate(225)"/>
+      <rect x="-24" y="78" width="48" height="92" rx="3" transform="rotate(270)"/>
+      <rect x="-24" y="78" width="48" height="92" rx="3" transform="rotate(315)"/>
+    </g>
+    <circle r="128"/>
+    <circle r="92" fill="#fff"/>
+    <path d="M-178-30H178V30H-178Z" fill="#fff"/>
+    <text x="0" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="1" fill="#138899">SZ-ROLLER</text>
+  </g>
+</svg>

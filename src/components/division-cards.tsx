@@ -76,7 +76,7 @@ function DivisionPhotos({ name, photos }: { name: string; photos: readonly Divis
       <Carousel
         opts={{ loop: true, align: "start", duration: reducedMotion ? 0 : 25 }}
         setApi={setApi}
-        className="relative overflow-hidden bg-muted"
+        className="relative overflow-hidden bg-[#f6f8fa]"
         aria-label={`${name} images`}
       >
         <CarouselContent className="ml-0 touch-pan-y" aria-live="off">
@@ -97,8 +97,8 @@ function DivisionPhotos({ name, photos }: { name: string; photos: readonly Divis
                 draggable={false}
                 className={
                   photo.fit === "product"
-                    ? "absolute inset-0 size-full bg-white px-2 pt-2 pb-11 object-contain"
-                    : "absolute inset-0 size-full object-cover object-center"
+                    ? "absolute inset-0 size-full bg-[#f6f8fa] px-2 pt-2 pb-11 object-contain"
+                    : "absolute inset-0 size-full bg-[#f6f8fa] object-cover object-center"
                 }
               />
             </CarouselItem>
